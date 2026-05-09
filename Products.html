@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - Cosmo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), url('services');
+            background-size: cover;
+            background-position: center;
+            color: #f4f4f4;
+            min-height: 100vh;
+        }
+        .navbar {
+            background-color: rgba(0, 0, 0, 0.75) !important;
+            border-radius: 12px;
+            margin: 20px auto;
+            max-width: 940px;
+        }
+        .navbar-nav .nav-link {
+            color: #ffffff !important;
+            font-size: 18px;
+            letter-spacing: 0.6px;
+            transition: color 0.2s ease;
+        }
+        .navbar-nav .nav-link:hover {
+            color: #f2a365 !important;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+        .page-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .page-header h1 {
+            font-size: 48px;
+            background: linear-gradient(45deg, #f2a365, #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+        .page-header p {
+            font-size: 20px;
+            color: #e7e7e7;
+        }
+        .product-card {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+        .product-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+        .card-body {
+            padding: 20px;
+            text-align: center;
+        }
+        .card-title {
+            font-size: 24px;
+            color: #ffffff;
+            margin-bottom: 10px;
+        }
+        .card-text {
+            color: #d9d9d9;
+            margin-bottom: 15px;
+        }
+        .price {
+            font-size: 22px;
+            font-weight: bold;
+            color: #f2a365;
+            margin-bottom: 15px;
+        }
+        .btn-custom {
+            background: linear-gradient(45deg, #f2a365, #d48c5c);
+            border: none;
+            color: #ffffff;
+            padding: 10px 20px;
+            border-radius: 25px;
+            transition: transform 0.2s ease;
+        }
+        .btn-custom:hover {
+            transform: translateY(-2px);
+            background: linear-gradient(45deg, #d48c5c, #f2a365);
+        }
+        .filter-buttons {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .filter-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #f4f4f4;
+            margin: 5px;
+            border-radius: 20px;
+            transition: background 0.2s ease;
+        }
+        .filter-btn:hover, .filter-btn.active {
+            background: #f2a365;
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid justify-content-center">
+            <div class="navbar-nav">
+                <a class="nav-link" href="index.html">Home</a>
+                <a class="nav-link" href="About.html">About</a>
+                <a class="nav-link" href="Products.html">Products</a>
+                <a class="nav-link" href="contact.html">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="page-header">
+            <h1>Our Products</h1>
+            <p>Discover our curated collection of premium cosmetics designed for every skin type and style.</p>
+        </div>
+
+        <div class="filter-buttons">
+            <button class="btn filter-btn active" onclick="filterProducts('all')">All</button>
+            <button class="btn filter-btn" onclick="filterProducts('lips')">Lips</button>
+            <button class="btn filter-btn" onclick="filterProducts('face')">Face</button>
+            <button class="btn filter-btn" onclick="filterProducts('eyes')">Eyes</button>
+        </div>
+
+        <div class="row" id="product-grid">
+            <div class="col-md-4 product-card" data-category="lips">
+                <img src="lipstick" alt="Lipstick" class="product-img">
+                <div class="card-body">
+                    <h5 class="card-title">Luxury Lipstick</h5>
+                    <p class="card-text">Long-lasting, moisturizing lipstick in vibrant shades.</p>
+                    <div class="price">₹1999</div>
+                    <button class="btn btn-custom">Add to Cart</button>
+                </div>
+            </div>
+            <div class="col-md-4 product-card" data-category="face">
+                <img src="blush" alt="Blush" class="product-img">
+                <div class="card-body">
+                    <h5 class="card-title">Silk Blush</h5>
+                    <p class="card-text">Creamy blush for a natural, rosy glow.</p>
+                    <div class="price">₹1599</div>
+                    <button class="btn btn-custom">Add to Cart</button>
+                </div>
+            </div>
+            <div class="col-md-4 product-card" data-category="eyes">
+                <img src="blu" alt="Eyeshadow" class="product-img">
+                <div class="card-body">
+                    <h5 class="card-title">Matte Eyeshadow Palette</h5>
+                    <p class="card-text">Versatile shades for everyday and evening looks.</p>
+                    <div class="price">₹2399</div>
+                    <button class="btn btn-custom">Add to Cart</button>
+                </div>
+            </div>
+            <div class="col-md-4 product-card" data-category="eyes">
+                <img src="eye" alt="Mascara" class="product-img">
+                <div class="card-body">
+                    <h5 class="card-title">Volumizing Mascara</h5>
+                    <p class="card-text">Lengthens and volumizes lashes for dramatic eyes.</p>
+                    <div class="price">₹1199</div>
+                    <button class="btn btn-custom">Add to Cart</button>
+                </div>
+            </div>
+            <div class="col-md-4 product-card" data-category="face">
+                <img src="background" alt="Foundation" class="product-img">
+                <div class="card-body">
+                    <h5 class="card-title">Hydrating Foundation</h5>
+                    <p class="card-text">Lightweight foundation with SPF for all-day coverage.</p>
+                    <div class="price">₹2799</div>
+                    <button class="btn btn-custom">Add to Cart</button>
+                </div>
+            </div>
+            <div class="col-md-4 product-card" data-category="lips">
+                <img src="lipstick" alt="Lip Gloss" class="product-img">
+                <div class="card-body">
+                    <h5 class="card-title">Shimmer Lip Gloss</h5>
+                    <p class="card-text">Glossy finish with a hint of sparkle.</p>
+                    <div class="price">₹1039</div>
+                    <button class="btn btn-custom">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function filterProducts(category) {
+            const cards = document.querySelectorAll('.product-card');
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            cards.forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
+        

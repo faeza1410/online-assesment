@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>About Us</title>
+        <style>
+            body {
+                margin: 0;
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), url('aboutus');
+                background-size: cover;
+                background-position: center;
+                color: #f4f4f4;
+                min-height: 100vh;
+            }
+            .page-wrapper {
+                backdrop-filter: blur(10px);
+                background-color: rgba(0, 0, 0, 0.45);
+                min-height: 100vh;
+                padding: 40px 20px;
+            }
+            nav {
+                display: flex;
+                justify-content: center;
+                gap: 24px;
+                padding: 18px 0;
+                background-color: rgba(0, 0, 0, 0.75);
+                border-radius: 12px;
+                max-width: 940px;
+                margin: 0 auto 32px;
+            }
+            nav a {
+                color: #ffffff;
+                text-decoration: none;
+                font-size: 18px;
+                letter-spacing: 0.6px;
+                transition: color 0.2s ease;
+            }
+            nav a:hover {
+                color: #f2a365;
+            }
+            .hero {
+                max-width: 940px;
+                margin: 0 auto 36px;
+                padding: 32px;
+                background: rgba(255, 255, 255, 0.08);
+                border: 1px solid rgba(255, 255, 255, 0.15);
+                border-radius: 20px;
+                box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+            }
+            .hero h1 {
+                margin: 0 0 14px;
+                font-size: 42px;
+                letter-spacing: 1px;
+                line-height: 1.05;
+            }
+            .hero p {
+                margin: 0;
+                font-size: 18px;
+                line-height: 1.75;
+                color: #e7e7e7;
+            }
+            .content {
+                max-width: 940px;
+                margin: 0 auto;
+                display: grid;
+                gap: 28px;
+            }
+            .card {
+                background: rgba(255, 255, 255, 0.08);
+                border: 1px solid rgba(255, 255, 255, 0.15);
+                padding: 28px;
+                border-radius: 20px;
+                box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
+            }
+            .card h2 {
+                margin-top: 0;
+                font-size: 28px;
+                color: #ffffff;
+            }
+            .card p {
+                margin: 16px 0;
+                color: #d9d9d9;
+                line-height: 1.8;
+            }
+            .card ul {
+                margin: 16px 0 0;
+                padding-left: 1.2rem;
+                color: #d9d9d9;
+                line-height: 1.8;
+            }
+            .card li {
+                margin-bottom: 10px;
+            }
+            .badge {
+                display: inline-block;
+                margin-top: 12px;
+                padding: 8px 18px;
+                background: rgba(242, 163, 101, 0.15);
+                color: #f2a365;
+                border-radius: 32px;
+                font-size: 14px;
+                letter-spacing: 0.5px;
+            }
+            @media (max-width: 700px) {
+                .hero h1 {
+                    font-size: 32px;
+                }
+                nav {
+                    flex-wrap: wrap;
+                    gap: 16px;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div class="page-wrapper">
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="About.html">About</a>
+                <a href="Products.html">Products</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+
+            <section class="hero">
+                <span class="badge">Professional Cosmetics &amp; Beauty Care</span>
+                <h1>About Our Beauty Marketplace</h1>
+                <p>We are dedicated to providing premium cosmetics, skin care essentials, and beauty solutions with a focus on quality, safety, and elegance. Our website is designed to help visitors discover trusted products, understand thoughtful routines, and feel confident in every care decision.</p>
+            </section>
+
+            <div class="content">
+                <article class="card">
+                    <h2>Our Mission</h2>
+                    <p>Our mission is to make beauty care approachable, inspiring, and effective for everyone. We curate products that blend performance with gentle formulations, so you can enjoy a confident routine that supports healthy skin and beautiful results.</p>
+                </article>
+
+                <article class="card">
+                    <h2>What We Offer</h2>
+                    <p>From daily cleansers and moisturizers to makeup essentials and finishing touches, our website covers everything needed for a modern beauty regimen. Each category is chosen to ensure a balanced, reliable approach to skin care and cosmetic application.</p>
+                    <ul>
+                        <li>Skincare essentials: cleansers, serums, moisturizers, and sun protection.</li>
+                        <li>Makeup essentials: foundation, concealer, eye and lip color, and setting products.</li>
+                        <li>Body care and fragrance options for complete, polished self-care.</li>
+                        <li>Advice on product selection, skin type compatibility, and thoughtful routines.</li>
+                    </ul>
+                </article>
+
+                <article class="card">
+                    <h2>Why Choose Us</h2>
+                    <p>We believe a professional beauty website should offer clarity, trust, and inspiration. Our page combines informative content with a clean presentation so visitors can confidently explore new products and learn how each item supports a healthier beauty routine.</p>
+                    <p>Whether you are looking for a beginner-friendly routine or a refined cosmetic experience, our site provides easy guidance and meaningful choices.</p>
+                </article>
+
+                <article class="card">
+                    <h2>Customer Commitment</h2>
+                    <p>We are committed to helpful service, clear communication, and a supportive online experience. If you have questions about products, routines, or how to choose the right cosmetics, our contact page is available to connect you with friendly guidance.</p>
+                </article>
+            </div>
+        </div>
+    </body>
+</html>

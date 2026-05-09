@@ -1,18 +1,219 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
     <head>
-        <title>Home</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Cosmo - Home</title>
+        <style>
+            body {
+                margin: 0;
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), url('home');
+                background-size: cover;
+                background-position: center;
+                color: #f4f4f4;
+                min-height: 100vh;
+                overflow-x: hidden;
+            }
+            .page-wrapper {
+                backdrop-filter: blur(10px);
+                background-color: rgba(0, 0, 0, 0.45);
+                min-height: 100vh;
+            }
+            nav {
+                display: flex;
+                justify-content: center;
+                gap: 24px;
+                padding: 18px 0;
+                background-color: rgba(0, 0, 0, 0.75);
+                border-radius: 12px;
+                max-width: 940px;
+                margin: 0 auto 32px;
+                position: sticky;
+                top: 20px;
+                z-index: 100;
+            }
+            nav a {
+                color: #ffffff;
+                text-decoration: none;
+                font-size: 18px;
+                letter-spacing: 0.6px;
+                transition: color 0.2s ease, transform 0.2s ease;
+            }
+            nav a:hover {
+                color: #f2a365;
+                transform: translateY(-2px);
+            }
+            .hero {
+                max-width: 940px;
+                margin: 0 auto 36px;
+                padding: 60px 32px;
+                text-align: center;
+                background: rgba(255, 255, 255, 0.08);
+                border: 1px solid rgba(255, 255, 255, 0.15);
+                border-radius: 20px;
+                box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+                animation: fadeInUp 1s ease-out;
+            }
+            .hero h1 {
+                margin: 0 0 14px;
+                font-size: 52px;
+                letter-spacing: 1px;
+                line-height: 1.05;
+                background: linear-gradient(45deg, #f2a365, #ffffff);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+            }
+            .hero p {
+                margin: 0 0 24px;
+                font-size: 20px;
+                line-height: 1.75;
+                color: #e7e7e7;
+            }
+            .cta-button {
+                display: inline-block;
+                padding: 14px 32px;
+                background: linear-gradient(45deg, #f2a365, #d48c5c);
+                color: #ffffff;
+                text-decoration: none;
+                border-radius: 32px;
+                font-size: 18px;
+                font-weight: 600;
+                transition: transform 0.2s ease, box-shadow 0.2s ease;
+            }
+            .cta-button:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 8px 20px rgba(242, 163, 101, 0.4);
+            }
+            .featured-products {
+                max-width: 940px;
+                margin: 0 auto 36px;
+                padding: 32px;
+                background: rgba(255, 255, 255, 0.08);
+                border: 1px solid rgba(255, 255, 255, 0.15);
+                border-radius: 20px;
+                box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
+            }
+            .featured-products h2 {
+                text-align: center;
+                font-size: 36px;
+                margin-bottom: 24px;
+                color: #ffffff;
+            }
+            .products-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 20px;
+            }
+            .product-item {
+                background: rgba(255, 255, 255, 0.1);
+                border-radius: 16px;
+                overflow: hidden;
+                transition: transform 0.3s ease, box-shadow 0.3s ease;
+            }
+            .product-item:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            }
+            .product-item img {
+                width: 100%;
+                height: 200px;
+                object-fit: cover;
+                display: block;
+            }
+            .product-item p {
+                padding: 12px;
+                margin: 0;
+                text-align: center;
+                font-size: 16px;
+                color: #d9d9d9;
+            }
+            .why-choose-us {
+                max-width: 940px;
+                margin: 0 auto;
+                padding: 32px;
+                background: rgba(255, 255, 255, 0.08);
+                border: 1px solid rgba(255, 255, 255, 0.15);
+                border-radius: 20px;
+                box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
+                text-align: center;
+            }
+            .why-choose-us h2 {
+                font-size: 32px;
+                margin-bottom: 16px;
+                color: #ffffff;
+            }
+            .why-choose-us p {
+                font-size: 18px;
+                line-height: 1.8;
+                color: #d9d9d9;
+            }
+            @keyframes fadeInUp {
+                from {
+                    opacity: 0;
+                    transform: translateY(30px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+            @media (max-width: 700px) {
+                .hero h1 {
+                    font-size: 36px;
+                }
+                nav {
+                    flex-wrap: wrap;
+                    gap: 16px;
+                }
+                .products-grid {
+                    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                }
+            }
+        </style>
     </head>
     <body>
+        <div class="page-wrapper">
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="About.html">About</a>
+                <a href="Products.html">Products</a>
+                <a href="contact.html">Contact</a>
+                <a href="login.html">Login</a>
+            </nav>
 
-        <nav>
-            <a href="index.html">Home</a>
-            <a href="About.html">about</a>
-            <a href="Service.html">Service</a>
-            <a href="contact.html">contact</a>
-        </nav>
+            <section class="hero">
+                <h1>Welcome to Cosmo</h1>
+                <p>Discover premium cosmetics and beauty essentials crafted for elegance and care. Explore our curated collection and elevate your beauty routine with confidence.</p>
+                <a href="Products.html" class="cta-button">Explore Products</a>
+            </section>
 
-        <h2>WELCOME TO HOME PAGE</h2>
-        <p>This is the home page</p>
+            <section class="featured-products">
+                <h2>Featured Products</h2>
+                <div class="products-grid">
+                    <div class="product-item">
+                        <img src="lipstick" alt="Lipstick Collection">
+                        <p>Lipstick</p>
+                    </div>
+                    <div class="product-item">
+                        <img src="blush" alt="Blush Collection">
+                        <p>Blush</p>
+                    </div>
+                    <div class="product-item">
+                        <img src="blu" alt="Eyeshadow Collection">
+                        <p>Eyeshadow</p>
+                    </div>
+                    <div class="product-item">
+                        <img src="eye" alt="Eye Products">
+                        <p>Eye Care</p>
+                    </div>
+                </div>
+            </section>
 
+            
+        </div>
     </body>
 </html>
+        
+        
