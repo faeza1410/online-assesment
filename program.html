@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Web Design</title>
+
+    <style>
+
+        /* =========================
+           RESET
+        ========================== */
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family:Arial, sans-serif;
+            line-height:1.6;
+            background:#f8fafc;
+            color:#111827;
+        }
+
+        /* =========================
+           HEADER
+        ========================== */
+        .header{
+            background:#1e293b;
+            color:white;
+            padding:20px 40px;
+
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+
+        .navbar a{
+            color:white;
+            text-decoration:none;
+            margin-left:20px;
+            font-weight:bold;
+        }
+
+        .navbar a:hover{
+            color:#60a5fa;
+        }
+
+        /* =========================
+           HERO SECTION
+        ========================== */
+        .hero{
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+
+            padding:50px;
+            gap:40px;
+            background:white;
+        }
+
+        .hero-text{
+            flex:1;
+        }
+
+        .hero-text h2{
+            font-size:2.5rem;
+            margin-bottom:20px;
+            color:#1e293b;
+        }
+
+        .hero-text p{
+            font-size:1.1rem;
+            margin-bottom:20px;
+        }
+
+        .hero-text button{
+            padding:12px 25px;
+            border:none;
+            background:#2563eb;
+            color:white;
+            font-size:1rem;
+            border-radius:6px;
+            cursor:pointer;
+        }
+
+        .hero-text button:hover{
+            background:#1d4ed8;
+        }
+
+        .hero-image{
+            flex:1;
+        }
+
+        .hero-image img{
+            width:100%;
+            border-radius:10px;
+        }
+
+        /* =========================
+           CARDS SECTION
+        ========================== */
+        .cards{
+            display:grid;
+            grid-template-columns:repeat(3,1fr);
+
+            gap:20px;
+            padding:50px;
+        }
+
+        .card{
+            background:white;
+            padding:30px;
+            border-radius:10px;
+            text-align:center;
+
+            box-shadow:0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .card h3{
+            margin-bottom:15px;
+            color:#2563eb;
+        }
+
+        /* =========================
+           FOOTER
+        ========================== */
+        .footer{
+            background:#1e293b;
+            color:white;
+            text-align:center;
+            padding:20px;
+        }
+
+        /* =========================
+           TABLET VIEW
+        ========================== */
+        @media(max-width:768px){
+
+            .header{
+                flex-direction:column;
+                text-align:center;
+            }
+
+            .navbar{
+                margin-top:15px;
+            }
+
+            .hero{
+                flex-direction:column;
+                text-align:center;
+            }
+
+            .cards{
+                grid-template-columns:repeat(2,1fr);
+            }
+        }
+
+        /* =========================
+           MOBILE VIEW
+        ========================== */
+        @media(max-width:480px){
+
+            .header{
+                padding:20px;
+            }
+
+            .navbar a{
+                display:block;
+                margin:10px 0;
+            }
+
+            .hero{
+                padding:20px;
+            }
+
+            .hero-text h2{
+                font-size:1.8rem;
+            }
+
+            .cards{
+                grid-template-columns:1fr;
+                padding:20px;
+            }
+
+            .card{
+                padding:20px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <h1>Responsive Website</h1>
+
+        <nav class="navbar">
+            <a href="#">Home</a>
+            <a href="#">About</a>
+            <a href="#">Services</a>
+            <a href="#">Contact</a>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+
+        <div class="hero-text">
+            <h2>Modern Responsive Layout</h2>
+
+            <p>
+                This webpage automatically adjusts for mobile,
+                tablet, and desktop screens using responsive
+                web design techniques.
+            </p>
+
+            <button>Learn More</button>
+        </div>
+
+        <div class="hero-image">
+            <img
+                src="https://images.unsplash.com/photo-1498050108023-c5249f4df085"
+                alt="Responsive Design">
+        </div>
+
+    </section>
+
+    <!-- CARDS SECTION -->
+    <section class="cards">
+
+        <div class="card">
+            <h3>Mobile Friendly</h3>
+            <p>
+                Optimized layout for smartphones and small screens.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Tablet Ready</h3>
+            <p>
+                Responsive sections adapt smoothly on medium devices.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Desktop Compatible</h3>
+            <p>
+                Full-width professional layout for large displays.
+            </p>
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>© 2026 Responsive Web Design Project</p>
+    </footer>
+
+</body>
+</html>
